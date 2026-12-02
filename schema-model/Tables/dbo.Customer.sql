@@ -17,7 +17,8 @@ CREATE TABLE [dbo].[Customer]
 [SalesRep] [nvarchar] (60) NULL,
 [PricePaid] [decimal] (10, 2) NULL,
 [SocialSignedUp] [int] NULL,
-[TestID2] [int] NULL
+[TestID2] [int] NULL,
+[TestID3] [int] NULL
 )
 GO
 ALTER TABLE [dbo].[Customer] ADD CONSTRAINT [PK_Customer] PRIMARY KEY CLUSTERED ([CustomerId])

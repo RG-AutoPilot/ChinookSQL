@@ -2,21 +2,16 @@
 GO
 SET ANSI_PADDING, ANSI_WARNINGS, CONCAT_NULL_YIELDS_NULL, ARITHABORT, QUOTED_IDENTIFIER, ANSI_NULLS ON
 GO
-PRINT N'Creating [dbo].[DriftTable]'
+PRINT N'Creating [dbo].[MCPDev]'
 GO
-IF OBJECT_ID(N'[dbo].[DriftTable]', 'U') IS NULL
-CREATE TABLE [dbo].[DriftTable]
+CREATE TABLE [dbo].[MCPDev]
 (
-[TestDBDrift] [int] NULL
+[Rich] [int] NOT NULL
 )
 GO
-PRINT N'Creating [dbo].[Drift]'
+PRINT N'Creating primary key [PK_MCPDev] on [dbo].[MCPDev]'
 GO
-IF OBJECT_ID(N'[dbo].[Drift]', 'U') IS NULL
-CREATE TABLE [dbo].[Drift]
-(
-[Drift] [int] NULL
-)
+ALTER TABLE [dbo].[MCPDev] ADD CONSTRAINT [PK_MCPDev] PRIMARY KEY CLUSTERED ([Rich])
 GO
 
 SET NUMERIC_ROUNDABORT OFF

@@ -2,13 +2,9 @@
 GO
 SET ANSI_PADDING, ANSI_WARNINGS, CONCAT_NULL_YIELDS_NULL, ARITHABORT, QUOTED_IDENTIFIER, ANSI_NULLS ON
 GO
-PRINT N'Dropping [dbo].[Drift]'
+PRINT N'Dropping [dbo].[driftdev]'
 GO
-DROP TABLE [dbo].[Drift]
-GO
-PRINT N'Dropping [dbo].[DriftTable]'
-GO
-DROP TABLE [dbo].[DriftTable]
+DROP TABLE [dbo].[driftdev]
 GO
 
 SET NUMERIC_ROUNDABORT OFF

@@ -5,30 +5,746 @@
     "tool" : {
       "driver" : {
         "name" : "Redgate Flyway Code Review",
-        "version" : "13.12.1-rc3157",
-        "informationUri" : "https://help.red-gate.com/help/flyway-cli13/help_12.aspx?topic=check-code",
+        "version" : "13.14.0-rc3352",
+        "informationUri" : "https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=check-code",
         "rules" : [ {
-          "id" : "DM001",
-          "shortDescription" : {
-            "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
-          },
-          "helpUri" : "https://help.red-gate.com/help/flyway-cli13/help_12.aspx?topic=rules/DM001"
-        }, {
           "id" : "HK001",
           "shortDescription" : {
             "text" : "Object name not permitted by naming standards - Stop naming objects after yourself!"
           },
-          "helpUri" : "https://help.red-gate.com/help/flyway-cli13/help_12.aspx?topic=rules/HK001"
+          "helpUri" : "https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=rules/HK001"
+        }, {
+          "id" : "AM05",
+          "shortDescription" : {
+            "text" : "Join clauses should be fully qualified."
+          },
+          "helpUri" : "https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=rules/AM05"
+        }, {
+          "id" : "DM001",
+          "shortDescription" : {
+            "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
+          },
+          "helpUri" : "https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=rules/DM001"
+        }, {
+          "id" : "DM004",
+          "shortDescription" : {
+            "text" : "DROP TABLE must include an existence check (IF EXISTS) to ensure idempotency"
+          },
+          "helpUri" : "https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=rules/DM004"
+        }, {
+          "id" : "DM006",
+          "shortDescription" : {
+            "text" : "Hardcoded environment name detected - migrations must be environment-agnostic"
+          },
+          "helpUri" : "https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=rules/DM006"
+        }, {
+          "id" : "RG01",
+          "shortDescription" : {
+            "text" : "Usage of DROP TABLE is discouraged."
+          },
+          "helpUri" : "https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=rules/RG01"
         }, {
           "id" : "AM04",
           "shortDescription" : {
             "text" : "Query produces an unknown number of result columns."
           },
-          "helpUri" : "https://help.red-gate.com/help/flyway-cli13/help_12.aspx?topic=rules/AM04"
+          "helpUri" : "https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=rules/AM04"
+        }, {
+          "id" : "ST06",
+          "shortDescription" : {
+            "text" : "Select wildcards then simple targets before calculations and aggregates."
+          },
+          "helpUri" : "https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=rules/ST06"
+        }, {
+          "id" : "ST09",
+          "shortDescription" : {
+            "text" : "Joins should list the table referenced earlier first."
+          },
+          "helpUri" : "https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=rules/ST09"
         } ]
       }
     },
     "results" : [ {
+      "ruleId" : "HK001",
+      "level" : "error",
+      "message" : {
+        "text" : "Object name not permitted by naming standards - Stop naming objects after yourself!"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V003__Update_SalesReport_procedure.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 14,
+            "startColumn" : 19,
+            "endLine" : 14,
+            "endColumn" : 19
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM05",
+      "level" : "error",
+      "message" : {
+        "text" : "Join clauses should be fully qualified."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V003__Update_SalesReport_procedure.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 27,
+            "startColumn" : 5,
+            "endLine" : 27,
+            "endColumn" : 9
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM001",
+      "level" : "error",
+      "message" : {
+        "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 158,
+            "startColumn" : 5,
+            "endLine" : 158,
+            "endColumn" : 5
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM001",
+      "level" : "error",
+      "message" : {
+        "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 171,
+            "startColumn" : 5,
+            "endLine" : 171,
+            "endColumn" : 5
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM001",
+      "level" : "error",
+      "message" : {
+        "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 184,
+            "startColumn" : 5,
+            "endLine" : 184,
+            "endColumn" : 5
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM001",
+      "level" : "error",
+      "message" : {
+        "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 204,
+            "startColumn" : 5,
+            "endLine" : 204,
+            "endColumn" : 5
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM004",
+      "level" : "error",
+      "message" : {
+        "text" : "DROP TABLE must include an existence check (IF EXISTS) to ensure idempotency"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 124,
+            "startColumn" : 4,
+            "endLine" : 124,
+            "endColumn" : 4
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM006",
+      "level" : "error",
+      "message" : {
+        "text" : "Hardcoded environment name detected - migrations must be environment-agnostic"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 347,
+            "startColumn" : 85,
+            "endLine" : 347,
+            "endColumn" : 85
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "RG01",
+      "level" : "error",
+      "message" : {
+        "text" : "Usage of DROP TABLE is discouraged."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 125,
+            "startColumn" : 1,
+            "endLine" : 125,
+            "endColumn" : 31
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM04",
+      "level" : "error",
+      "message" : {
+        "text" : "Query produces an unknown number of result columns."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 158,
+            "startColumn" : 12,
+            "endLine" : 158,
+            "endColumn" : 13
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM04",
+      "level" : "error",
+      "message" : {
+        "text" : "Query produces an unknown number of result columns."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 171,
+            "startColumn" : 12,
+            "endLine" : 171,
+            "endColumn" : 13
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM04",
+      "level" : "error",
+      "message" : {
+        "text" : "Query produces an unknown number of result columns."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 184,
+            "startColumn" : 12,
+            "endLine" : 184,
+            "endColumn" : 13
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM04",
+      "level" : "error",
+      "message" : {
+        "text" : "Query produces an unknown number of result columns."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 204,
+            "startColumn" : 12,
+            "endLine" : 204,
+            "endColumn" : 13
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM05",
+      "level" : "error",
+      "message" : {
+        "text" : "Join clauses should be fully qualified."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 228,
+            "startColumn" : 5,
+            "endLine" : 228,
+            "endColumn" : 9
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "ST06",
+      "level" : "error",
+      "message" : {
+        "text" : "Select wildcards then simple targets before calculations and aggregates."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V005_20260901120230__Add_audit_logging,_review_systems,_and_staff_management_features.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 242,
+            "startColumn" : 5,
+            "endLine" : 250,
+            "endColumn" : 44
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM001",
+      "level" : "error",
+      "message" : {
+        "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V006_20261002110544__Add_revenue_tracking_and_review_system.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 25,
+            "startColumn" : 5,
+            "endLine" : 25,
+            "endColumn" : 5
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM04",
+      "level" : "error",
+      "message" : {
+        "text" : "Query produces an unknown number of result columns."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V006_20261002110544__Add_revenue_tracking_and_review_system.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 25,
+            "startColumn" : 12,
+            "endLine" : 25,
+            "endColumn" : 13
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM001",
+      "level" : "error",
+      "message" : {
+        "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V010_20261021103137__schema_cleanup_and_refactoring.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 74,
+            "startColumn" : 5,
+            "endLine" : 74,
+            "endColumn" : 5
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM001",
+      "level" : "error",
+      "message" : {
+        "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V010_20261021103137__schema_cleanup_and_refactoring.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 91,
+            "startColumn" : 5,
+            "endLine" : 91,
+            "endColumn" : 5
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM04",
+      "level" : "error",
+      "message" : {
+        "text" : "Query produces an unknown number of result columns."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V010_20261021103137__schema_cleanup_and_refactoring.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 53,
+            "startColumn" : 15,
+            "endLine" : 53,
+            "endColumn" : 16
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM05",
+      "level" : "error",
+      "message" : {
+        "text" : "Join clauses should be fully qualified."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V010_20261021103137__schema_cleanup_and_refactoring.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 55,
+            "startColumn" : 5,
+            "endLine" : 55,
+            "endColumn" : 9
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "ST09",
+      "level" : "error",
+      "message" : {
+        "text" : "Joins should list the table referenced earlier first."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V010_20261021103137__schema_cleanup_and_refactoring.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 55,
+            "startColumn" : 28,
+            "endLine" : 55,
+            "endColumn" : 40
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM04",
+      "level" : "error",
+      "message" : {
+        "text" : "Query produces an unknown number of result columns."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V010_20261021103137__schema_cleanup_and_refactoring.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 74,
+            "startColumn" : 12,
+            "endLine" : 74,
+            "endColumn" : 13
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM04",
+      "level" : "error",
+      "message" : {
+        "text" : "Query produces an unknown number of result columns."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V010_20261021103137__schema_cleanup_and_refactoring.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 91,
+            "startColumn" : 12,
+            "endLine" : 91,
+            "endColumn" : 13
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM001",
+      "level" : "error",
+      "message" : {
+        "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V014_20261026095740__dev_changes_DevMCPTable_MCPChangeWTW_procedures.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 16,
+            "startColumn" : 5,
+            "endLine" : 16,
+            "endColumn" : 5
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM001",
+      "level" : "error",
+      "message" : {
+        "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V014_20261026095740__dev_changes_DevMCPTable_MCPChangeWTW_procedures.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 40,
+            "startColumn" : 5,
+            "endLine" : 40,
+            "endColumn" : 5
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM04",
+      "level" : "error",
+      "message" : {
+        "text" : "Query produces an unknown number of result columns."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V014_20261026095740__dev_changes_DevMCPTable_MCPChangeWTW_procedures.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 16,
+            "startColumn" : 12,
+            "endLine" : 16,
+            "endColumn" : 13
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM04",
+      "level" : "error",
+      "message" : {
+        "text" : "Query produces an unknown number of result columns."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V014_20261026095740__dev_changes_DevMCPTable_MCPChangeWTW_procedures.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 40,
+            "startColumn" : 12,
+            "endLine" : 40,
+            "endColumn" : 13
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM001",
+      "level" : "error",
+      "message" : {
+        "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V015_20261030163215__add_huxfour_table_and_procedure.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 19,
+            "startColumn" : 5,
+            "endLine" : 19,
+            "endColumn" : 5
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM04",
+      "level" : "error",
+      "message" : {
+        "text" : "Query produces an unknown number of result columns."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V015_20261030163215__add_huxfour_table_and_procedure.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 19,
+            "startColumn" : 12,
+            "endLine" : 19,
+            "endColumn" : 13
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "DM001",
+      "level" : "error",
+      "message" : {
+        "text" : "SELECT * is not permitted - explicitly list required columns to enforce schema contract"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V017_20261030163536__Huxley_Kendell.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 21,
+            "startColumn" : 5,
+            "endLine" : 21,
+            "endColumn" : 5
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "AM04",
+      "level" : "error",
+      "message" : {
+        "text" : "Query produces an unknown number of result columns."
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V017_20261030163536__Huxley_Kendell.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 21,
+            "startColumn" : 12,
+            "endLine" : 21,
+            "endColumn" : 13
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "HK001",
+      "level" : "error",
+      "message" : {
+        "text" : "Object name not permitted by naming standards - Stop naming objects after yourself!"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V019_20261103155607__add_auditlog_columns_and_joshduncan_table.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 8,
+            "startColumn" : 2,
+            "endLine" : 8,
+            "endColumn" : 2
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "HK001",
+      "level" : "error",
+      "message" : {
+        "text" : "Object name not permitted by naming standards - Stop naming objects after yourself!"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V021__Huxley.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 1,
+            "startColumn" : 14,
+            "endLine" : 1,
+            "endColumn" : 14
+          }
+        }
+      } ]
+    }, {
       "ruleId" : "DM001",
       "level" : "error",
       "message" : {
@@ -85,6 +801,66 @@
             "startColumn" : 12,
             "endLine" : 20,
             "endColumn" : 13
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "HK001",
+      "level" : "error",
+      "message" : {
+        "text" : "Object name not permitted by naming standards - Stop naming objects after yourself!"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V027__alter_APIRateChange_and_add_JozefTable.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 18,
+            "startColumn" : 2,
+            "endLine" : 18,
+            "endColumn" : 2
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "HK001",
+      "level" : "error",
+      "message" : {
+        "text" : "Object name not permitted by naming standards - Stop naming objects after yourself!"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V028__add_JozefTable2_and_JozefTable3.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 9,
+            "startColumn" : 2,
+            "endLine" : 9,
+            "endColumn" : 2
+          }
+        }
+      } ]
+    }, {
+      "ruleId" : "HK001",
+      "level" : "error",
+      "message" : {
+        "text" : "Object name not permitted by naming standards - Stop naming objects after yourself!"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "migrations/V028__add_JozefTable2_and_JozefTable3.sql",
+            "uriBaseId" : "%SRCROOT%"
+          },
+          "region" : {
+            "startLine" : 16,
+            "startColumn" : 2,
+            "endLine" : 16,
+            "endColumn" : 2
           }
         }
       } ]

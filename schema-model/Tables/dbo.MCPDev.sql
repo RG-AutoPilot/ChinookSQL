@@ -1,0 +1,7 @@
+CREATE TABLE [dbo].[MCPDev]
+(
+[Rich] [int] NOT NULL
+)
+GO
+ALTER TABLE [dbo].[MCPDev] ADD CONSTRAINT [PK_MCPDev] PRIMARY KEY CLUSTERED ([Rich])
+GO

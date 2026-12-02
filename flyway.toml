@@ -153,3 +153,8 @@ displayName = "Development database"
 
 [environments.Check]
 url = "jdbc:sqlserver://localhost;databaseName=Chinook_Check;encrypt=mandatory;integratedSecurity=true;trustServerCertificate=true"
+
+
+[environments.Two]
+url = "jdbc:sqlserver://localhost;databaseName=Chinook_Check;encrypt=mandatory;integratedSecurity=true;trustServerCertificate=true"
+provisioner = "clean"
