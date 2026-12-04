@@ -12,12 +12,7 @@ CREATE TABLE [dbo].[Customer]
 [Phone] [nvarchar] (24) NULL,
 [Fax] [nvarchar] (24) NULL,
 [Email] [nvarchar] (60) NOT NULL,
-[SupportRepId] [int] NULL,
-[CustomerLoyalty] [nvarchar] (24) NULL,
-[SalesRep] [nvarchar] (60) NULL,
-[PricePaid] [decimal] (10, 2) NULL,
-[SocialSignedUp] [int] NULL,
-[TestID2] [int] NULL
+[SupportRepId] [int] NULL
 )
 GO
 ALTER TABLE [dbo].[Customer] ADD CONSTRAINT [PK_Customer] PRIMARY KEY CLUSTERED ([CustomerId])
